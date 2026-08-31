@@ -7,10 +7,8 @@ Les valeurs de la colonne **`.dist`** sont celles du fichier versionné, c'est-�
 code** : le `.dist` ne reflète pas les réglages du royaume. La colonne **Prod** dit ce que le serveur de
 La Légion de Sylvania utilise réellement.
 
-> ℹ️ **Deux clés custom vivent encore en production sans être dans le `.dist`** : `pbotqa` (mode
-> assurance qualité des bots) et `HeroicLeap.SpeedMult` / `HeroicLeap.HeightMult` (réglage du Bond
-> héroïque, sort 94954, rechargeable à chaud via `.reload config`). Ce sont des **réglages de royaume**,
-> pas des défauts de core.
+Depuis le 31/08/2026, **toutes les clés custom sont versionnées** : le `.dist` et la production ne
+diffèrent plus que par les valeurs.
 
 ---
 
@@ -31,7 +29,7 @@ peuplement amont désactivé.
 | `pbotbg_idlelogout` | `300` | `300` | Secondes avant déconnexion d'un bot BG inactif. |
 | `pbotasl` | `88` | `88` | **Plafond global de bots connectés simultanément.** |
 | `pbottitle` | `600` | `600` | Titre imposé à tout bot. Voir [[Autres customs\|Autres-customs]]. |
-| `pbotqa` | *absent* | `0` | Mode assurance qualité (production : coupé). Clé non versionnée. |
+| `pbotqa` | `0` | `0` | **Harnais d'assurance qualité.** À `0`, un bot de terrain qui se retrouve sur une carte d'instance est renvoyé chez lui ; à `1`, il est autorisé à y rester, pour observer le comportement des bots en donjon. **Ne pas activer en production.** (`BotFieldAI.cpp:274`) |
 
 Voir **[[Module PlayerBots|Module-PlayerBots]]**.
 
@@ -132,6 +130,28 @@ Mise à l'échelle des donjons et raids parcourus en petit effectif.
 | --- | --- |
 | `SoloLFG.Enable` | `1` |
 | `SoloLFG.Announce` | `1` |
+
+---
+
+## Bond héroïque
+
+Deux multiplicateurs appliqués au saut du Bond héroïque, **rechargeables à chaud** via
+`.reload config`, sans redémarrage.
+
+| Clé | Blizzlike | Défaut `.dist` | Prod royaume | Effet |
+| --- | --- | --- | --- | --- |
+| `HeroicLeap.SpeedMult` | `1.0` | `1.7` | **`2.8`** | Facteur de vitesse horizontale (blizzlike ≈ 21 yd/s) |
+| `HeroicLeap.HeightMult` | `1.0` | `2.5` | **`4.0`** | Facteur de hauteur d'arc (blizzlike 2,5 → 10 yd) |
+
+> ⚠️ **Ce sont des réglages de ressenti, pas des correctifs** — et le **défaut du code n'est déjà pas
+> blizzlike** : `SpellEffects.cpp:985-986` livre 1.7 / 2.5. C'est l'une des rares entorses assumées au
+> « blizz adaptatif », et le royaume va plus loin encore. Pour un serveur réellement blizzlike sur ce
+> sort, posez `1.0` / `1.0`.
+
+**Détail d'implémentation utile si vous touchez à ce sort** : le saut **effectif** est porté par
+`SPELL_EFFECT_DASH` du sort **6544** en phase HIT, qui **écrase** le `JUMP_DEST` du sort **94954** en
+phase LAUNCH. Les deux identifiants sont donc traités ensemble — ne modifier que 94954 ne produirait
+aucun effet visible.
 
 ---
 
