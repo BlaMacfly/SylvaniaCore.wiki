@@ -19,9 +19,24 @@ Sur le serveur du royaume, elles sont préfixées : `dc_auth`, `dc_characters`, 
 
 ### 1. Récupérer `world` et `hotfixes`
 
-Le dépôt ne contient **que les schémas**. Les deux grosses bases se téléchargent dans les
-[releases de DestinyCore](https://github.com/slash-design/DestinyCore/releases) — à ce jour
-`DB735.02.rar` (~84 Mo) :
+Deux sources possibles, selon ce que vous voulez :
+
+**Option recommandée — les bases du royaume, avec tous ses correctifs** : publiées en **assets de
+Release** sur SylvaniaCore, disponibles depuis le **26/09/2026** :
+
+👉 **https://github.com/BlaMacfly/SylvaniaCore/releases/tag/DB-SYLVANIA-20260926**
+
+| Fichier | Base | Taille (gzip) |
+| --- | --- | --- |
+| `sylvania_world_20260926.sql.gz` | `world` | ~79 Mo |
+| `sylvania_hotfixes_20260926.sql.gz` | `hotfixes` | ~35 Mo |
+
+Vérifiez l'intégrité après téléchargement avec `SHA256SUMS-20260926.txt` (fourni dans la même release) :
+`sha256sum -c SHA256SUMS-20260926.txt`. C'est la base **exacte** que fait tourner le royaume, correctifs
+`sql/sylvania/` déjà appliqués — voir « Distribuer les bases » plus bas pour le détail du mécanisme.
+
+**Option vanilla — contenu générique, sans les correctifs du royaume** : les [releases de
+DestinyCore](https://github.com/slash-design/DestinyCore/releases) — à ce jour `DB735.02.rar` (~84 Mo) :
 
 | Fichier | Base | Taille décompressée |
 | --- | --- | --- |
@@ -30,9 +45,6 @@ Le dépôt ne contient **que les schémas**. Les deux grosses bases se télécha
 
 Ces deux dumps font eux-mêmes leur `CREATE DATABASE` puis leur `USE` sur les noms `world` et `hotfixes`.
 Pour utiliser d'autres noms, éditez ces deux lignes en tête de fichier.
-
-Les bases de contenu **du royaume** (avec tous ses correctifs) sont publiées séparément en **assets de
-Release** sur SylvaniaCore — voir « Distribuer les bases » plus bas.
 
 ### 2. Créer et importer
 
@@ -107,7 +119,9 @@ Deux styles cohabitent, aucun n'est obligatoire mais restez lisible :
 
 `dc_world` (79 Mo gzippés) et `dc_hotfixes` (35 Mo gzippés) **ne peuvent pas vivre dans l'historique git**
 — GitHub refuse tout fichier de plus de 100 Mo, et même sous la limite, un dump binaire dans l'historique
-le fait exploser. Le canal retenu est l'**asset de Release**, via :
+le fait exploser. Le canal retenu est l'**asset de Release**, publié pour la première fois le 26/09/2026
+(tag `DB-SYLVANIA-20260926`, lien plus haut). Pour publier une nouvelle version quand le contenu aura
+assez évolué :
 
 ```bash
 sylvania/scripts/db-release-github.sh --dry-run   # produit les archives sans rien envoyer

@@ -8,6 +8,11 @@ fork de [DestinyCore](https://github.com/slash-design/DestinyCore) (lignée Trin
 > l'installation de base. **Ce wiki est la documentation de fond** : ce que fait réellement le core, comment
 > il est exploité, et surtout **comment on le débogue** — la partie qui ne tient pas dans un README.
 
+> 📦 **Nouveau (26/09/2026)** : les bases `world` et `hotfixes` **du royaume**, correctifs
+> `sql/sylvania/` inclus, sont désormais publiées publiquement en asset de Release — plus besoin de
+> repartir du contenu générique DestinyCore. Voir **[[Bases de donnees|Bases-de-donnees]]**, ou
+> directement la [release DB-SYLVANIA-20260926](https://github.com/BlaMacfly/SylvaniaCore/releases/tag/DB-SYLVANIA-20260926).
+
 ---
 
 ## 🚀 Démarrer
